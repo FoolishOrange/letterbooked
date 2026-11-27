@@ -5,7 +5,13 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initFavoritesSystem();
-  initSearchAndFilters();
+
+  // A pesquisa antiga continua funcionando nas páginas estáticas.
+  // A página explorar utiliza o novo sistema da Open Library.
+  if (!document.querySelector('[data-api-catalog]')) {
+    initSearchAndFilters();
+  }
+
   initPasswordToggles();
   initBootstrapComponents();
 });

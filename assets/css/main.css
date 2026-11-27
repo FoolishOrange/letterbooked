@@ -4,18 +4,14 @@
   --color-secondary: #545f73;
 }
 
-.sass-card-demo {
+.sass-card-style {
   border-radius: 0.75rem;
   box-shadow: 0 4px 14px rgba(30, 41, 59, 0.05);
   border: 1px solid #e4e2de;
-  padding: 1rem;
 }
 
-.sass-login-demo {
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 14px rgba(30, 41, 59, 0.05);
-  border: 1px solid #e4e2de;
-  padding: 1.5rem;
+.sass-card-spacing {
+  padding: 1rem;
 }
 
 /*!

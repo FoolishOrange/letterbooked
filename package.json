@@ -9,7 +9,8 @@
   "scripts": {
     "sass": "sass assets/scss/main.scss assets/css/bootstrap.css",
     "sass:watch": "sass --watch assets/scss/main.scss:assets/css/bootstrap.css",
-    "build": "sass --style=compressed assets/scss/main.scss assets/css/bootstrap.css"
+    "build": "sass --style=compressed assets/scss/main.scss assets/css/bootstrap.css",
+    "db": "json-server --watch db.json"
   },
   "repository": {
     "type": "git",
@@ -25,11 +26,12 @@
   "homepage": "https://github.com/FoolishOrange/letterbooked#readme",
   "dependencies": {
     "bootstrap": "^5.3.8",
-    "jquery": "^0.0.1-security",
+    "jquery": "^3.8.0",
     "uuid": "^14.0.2"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0",
+    "json-server": "^0.17.4",
     "sass": "^1.107.1"
   }
 }
