@@ -1,42 +1,119 @@
-# loreshelf
+# LoreShelf (EntreLinhas)
 
 ### **Autores:** Leonardo Karpinski de Almeida
 
-O LoreShelf é uma aplicação web de biblioteca digital desenvolvida para facilitar a descoberta, pesquisa e organização de livros.
+O **LoreShelf (EntreLinhas)** é uma aplicação web de biblioteca digital desenvolvida para facilitar a descoberta, pesquisa, consulta detalhada e organização de livros, além do cadastro demonstrativo de perfis de leitores.
 
-A aplicação permite que os usuários pesquisem livros por título, autor ou ISBN, visualizem informações detalhadas sobre as obras e organizem uma biblioteca pessoal através do sistema de favoritos.
+A aplicação permite pesquisar obras em tempo real na API pública da **Open Library**, visualizar detalhes bibliográficos dinâmicos, gerenciar uma estante pessoal de favoritos com persistência em **`localStorage`** e cadastrar leitores com validação HTML5 nativa, expressões regulares (Regex), **jQuery**, **jQuery Mask Plugin** e integração com **JSON Server**.
 
-Os dados dos livros são obtidos dinamicamente através de APIs públicas, como a Open Library e/ou Google Books API. O frontend da aplicação é desenvolvido utilizando HTML, Sass (SCSS), JavaScript e um framework CSS.
+---
 
 ## 📚 Documentação do Projeto
 
 Para entender as regras de negócio, o escopo e a arquitetura técnica da aplicação, consulte os documentos abaixo:
 
-- [📄 Product Requirements Document (PRD)](./docs/prd.md) - Visão geral do projeto, escopo, atores e histórias de usuário.
-- [🛠️ Especificação Técnica (Tech Spec)](./docs/architecture.md) - Diagrama de entidades e relacionamentos (DER), dicionário de dados e especificações técnicas da aplicação.
-- [🎨 Design System](./docs/design-system.md) - Identidade visual, cores, tipografia e padrões de componentes utilizados no projeto.
+- [📄 Product Requirements Document (PRD)](./docs/prd.md) — Visão geral do projeto, escopo, atores e histórias de usuário.
+- [🛠️ Especificação Técnica (Tech Spec)](./docs/architecture.md) — Diagrama de entidades e relacionamentos (DER), dicionário de dados e especificações técnicas.
+- [🎨 Design System](./docs/design-system.md) — Identidade visual, cores, tipografia e padrões de componentes.
 
 ## 🎨 Design
 
-- [🎨 Design System](./docs/design-system.md) - Identidade visual e padrões de componentes.
-- [🖼️ Protótipo no Stitch](https://www.figma.com/design/29LHHCBpiJoam519z6mPCp/Untitled?node-id=0-1&t=xuUvfzdn3ary8XWl-1) - Protótipo das telas da aplicação.
+- [🎨 Design System](./docs/design-system.md) — Identidade visual e padrões de componentes.
+- [🖼️ Protótipo no Stitch](https://www.figma.com/design/29LHHCBpiJoam519z6mPCp/Untitled?node-id=0-1&t=xuUvfzdn3ary8XWl-1) — Protótipo das telas da aplicação.
 
-## 🌐 Site em Produção - GitHub Pages
+## 🌐 Site em Produção (GitHub Pages)
 
-INSERIR_LINK_DO_GITHUB_PAGES
+> **Status:** Ainda não publicado. O projeto está configurado para execução local e ainda não possui URL de deploy publicada no GitHub Pages.  
+> **Importante:** Quando publicado no GitHub Pages, as funcionalidades que consomem a API pública Open Library e o `localStorage` funcionam normalmente, porém o cadastro/listagem de leitores depende do **JSON Server** executado localmente (`http://localhost:3000`). Caso o servidor local esteja desligado, a aplicação exibe aviso ao usuário sem quebrar as demais páginas.
 
-## 💻 Tecnologias e Dependências
+---
 
-- **HTML5** — Estrutura das páginas.
-- **Sass (SCSS)** — Pré-processamento CSS.
-- **Bootstrap 5.3.8** — Framework CSS e componentes.
-- **JavaScript** — Interatividade da aplicação.
-- **Node.js e NPM** — Gerenciamento de dependências.
-- **Framework CSS:** Bootstrap
-- **jQuery** - Manipulação do DOM e interatividade.
-- **Open Library API** - API pública utilizada para consulta de livros.
-- **Google Books API** - API pública utilizada como fonte complementar de informações sobre livros.
-- **Web Storage API (localStorage)** - Persistência local de informações do usuário, como favoritos.
+## 💻 Tecnologias Utilizadas
+
+- **HTML5** — Estrutura semântica das páginas e validação nativa de formulários (`required`, `type`, `minlength`, `maxlength`, `min`, `max`, `pattern`).
+- **Sass (SCSS)** — Pré-processamento CSS com variáveis, mixins e funções (`assets/scss/main.scss`).
+- **Bootstrap 5.3.8** — Grid responsivo, componentes e utilitários (`assets/css/bootstrap.css`).
+- **JavaScript (ES6+)** — Modularização da lógica, consumo de APIs com `fetch` / `async` / `await`, Expressões Regulares (`RegExp`) e `Constraint Validation API`.
+- **jQuery 3.8.0** — Manipulação dinâmica do DOM, eventos, contadores em tempo real e animações de feedback.
+- **jQuery Mask Plugin 1.14.16** — Máscara dinâmica de telefone brasileiro (DDD + 8 ou 9 dígitos) no formulário de cadastro.
+- **Web Storage API (`localStorage`)** — Persistência local da estante de favoritos na chave `entrelinhas_favorite_books`.
+- **Open Library API** — API pública real para pesquisa de livros (`/search.json`), detalhes de obras (`/works/{id}.json`), autores e edições.
+- **JSON Server 0.17.4** — API REST local simulada utilizando `db.json` para persistência (`POST`) e listagem (`GET`) de leitores em `http://localhost:3000/readers`.
+- **Node.js e NPM** — Gerenciamento de dependências e scripts de execução.
+
+---
+
+## ✨ Funcionalidades Implementadas
+
+- **Explorar e Pesquisar Livros (`src/code/index.html` e `src/code/explorar.html`):**
+  - Busca assíncrona na Open Library API com estados de carregamento, contagem de resultados, tratamento de erros e limpeza da pesquisa.
+  - Botão de favorito sincronizado por identificador único (`key`) com o `localStorage`.
+- **Detalhes Dinâmicos da Obra (`src/code/detalhes.html`):**
+  - Carregamento dinâmico via parâmetro `?key=/works/...`, exibição de capa, autores, sinopse, especificações da edição (páginas, publicação, idioma, editora, ISBN) e outras obras do autor.
+- **Estante de Favoritos (`src/code/favoritos.html`):**
+  - Persistência em `localStorage` com `JSON.stringify()` / `JSON.parse()`, migração segura de favoritos antigos, busca interna, exportação em JSON e remoção imediata com atualização de contadores.
+- **Cadastro e Listagem de Leitores (`src/code/registro.html`):**
+  - Formulário sem armazenamento de senhas com coleta de `input`, `select`, `radio` e múltiplos `checkbox` (gêneros favoritos em array).
+  - Validação HTML5 nativa combinada com `setCustomValidity()`, `reportValidity()` e Regex para telefone com DDD (`^[1-9][0-9]\d{8,9}$` e formato mascarado).
+  - Máscara automática de telefone com **jQuery Mask Plugin** e feedback animado / atualização de UI com **jQuery**.
+  - Envio (`POST`) e listagem dinâmica (`GET`) integrados ao JSON Server (`/readers`), com tratamento amigável caso o servidor local esteja desligado.
+
+---
+
+## 🗂️ Organização Modular dos Scripts (`assets/js/`)
+
+- `assets/js/main.js` — Sistema central de favoritos (`localStorage`), badges do cabeçalho, notificações Toast e utilitários compartilhados (`escapeHTML`).
+- `assets/js/openlibrary.js` — Pesquisa na API Open Library e renderização dos cards do catálogo.
+- `assets/js/book-details.js` — Leitura de `?key=`, consumo dos endpoints de obra/autores/edições da Open Library e renderização de detalhes.
+- `assets/js/reader-api.js` — Comunicação isolada (`GET` e `POST`) com o JSON Server em `http://localhost:3000/readers`.
+- `assets/js/reader-register.js` — Validação nativa e por Regex, configuração do jQuery + jQuery Mask Plugin, coleta dos dados e renderização dinâmica da lista de leitores.
+
+---
+
+## 🚀 Instalação e Execução Local
+
+### 1. Pré-requisitos
+- [Node.js](https://nodejs.org/) (v18+ recomendado) e NPM instalados.
+
+### 2. Clonar e instalar dependências
+
+```bash
+git clone https://github.com/FoolishOrange/letterbooked.git
+cd letterbooked
+npm install
+```
+
+### 3. Iniciar o JSON Server (API fake local)
+
+Em um terminal na raiz do projeto, execute:
+
+```bash
+npm run db
+```
+
+O JSON Server ficará disponível utilizando o arquivo `db.json`.
+
+### 4. Servir o frontend localmente
+
+Em outro terminal (ou usando a extensão **Live Server** do VS Code), sirva a raiz do projeto. Exemplo com `npx serve` ou Python:
+
+```bash
+npx serve .
+# ou
+python3 -m http.server 5500
+```
+
+### 5. URLs locais necessárias
+
+- **Catálogo / Explorar livros:** `http://localhost:5500/src/code/index.html`
+- **Meus Favoritos:** `http://localhost:5500/src/code/favoritos.html`
+- **Detalhes do Livro:** `http://localhost:5500/src/code/detalhes.html?key=%2Fworks%2FOL45804W`
+- **Cadastro e Lista de Leitores:** `http://localhost:5500/src/code/registro.html`
+- **Endpoint JSON Server (Leitores):** `http://localhost:3000/readers`
+
+*(Ajuste a porta `5500` conforme o servidor estático utilizado, como `3001`, `8080` ou a porta do Live Server.)*
+
+---
 
 # ✅ Checklist | Indicadores de Desempenho (ID) dos Resultados de Aprendizagem (RA)
 
@@ -55,33 +132,26 @@ INSERIR_LINK_DO_GITHUB_PAGES
 
 #### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente.
 
-- [ ] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
-- [ ] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, senha e outros campos).
-- [ ] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
-- [ ] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
+- [x] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [x] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (telefone com DDD e quantidade apropriada de dígitos, além de formato de e-mail).
+- [x] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
+- [x] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
 
 #### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web.
 
 - [x] ID 15 - Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
 - [x] ID 16 - Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de .gitignore).
-- [ ] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
-- [ ] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
+- [x] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+- [x] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
 - [ ] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
 
 #### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web.
 
-- [ ] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
-- [ ] ID 21 - Integra e configura um plugin jQuery relevante.
+- [x] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
+- [x] ID 21 - Integra e configura um plugin jQuery relevante (jQuery Mask Plugin no campo de telefone).
 
 #### RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente.
 
-- [ ] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
-- [ ] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
-- [ ] ID 24 - Realiza requisições assíncronas para APIs públicas reais (Open Library, Google Books etc.), exibindo os dados e tratando erros.
-
-## 🚀 Manual de execução
-
-- Clonar o repositório utilizando:
-
-  ```bash
-  git clone https://github.com/FoolishOrange/letterbooked.git
+- [x] ID 22 - Realiza requisições assíncronas (`POST`) para uma API fake (JSON Server) para persistir dados de um formulário.
+- [x] ID 23 - Realiza requisições assíncronas (`GET`) para uma API fake para exibir dados na página.
+- [x] ID 24 - Realiza requisições assíncronas para APIs públicas reais (Open Library), exibindo os dados e tratando erros.

@@ -30,5 +30,6 @@
       "name": "Usuário Teste",
       "email": "teste@entrelinhas.com"
     }
-  ]
+  ],
+  "readers": []
 }
