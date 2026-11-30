@@ -70,38 +70,104 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ---
 
-## 🚀 Instalação e Execução Local
+## 🌐 Site em Produção (GitHub Pages)
+
+O projeto está publicado no GitHub Pages e pode ser acessado pelo link:
+
+**[Acessar LoReShelf](https://foolishorange.github.io/letterbooked/)**
+
+O catálogo de livros utiliza a API pública Open Library, enquanto os favoritos são armazenados localmente no navegador por meio do `localStorage`.
+
+O cadastro e a listagem de leitores utilizam o JSON Server, executado localmente. Por esse motivo, essas funcionalidades dependem da inicialização do servidor local e não estão disponíveis para visitantes que acessam somente a versão publicada.
+
+---
+
+## 💻 Instalação e Execução Local
 
 ### 1. Pré-requisitos
-- [Node.js](https://nodejs.org/) (v18+ recomendado) e NPM instalados.
 
-### 2. Clonar e instalar dependências
+Antes de iniciar, instale:
+
+- [Node.js (v18 ou superior recomendado)](https://nodejs.org/), que inclui o NPM.
+- [Visual Studio Code](https://code.visualstudio.com/).
+- Extensão **Live Server** no VS Code.
+
+### 2. Clonar o repositório
+
+Abra um terminal e execute:
 
 ```bash
 git clone https://github.com/FoolishOrange/letterbooked.git
+```
+
+Entre na pasta do projeto:
+
+```bash
 cd letterbooked
+```
+
+### 3. Instalar as dependências
+
+Na raiz do projeto, execute:
+
+```bash
 npm install
 ```
 
-### 3. Iniciar o JSON Server (API fake local)
+Esse comando instala as dependências necessárias para executar o projeto, incluindo o JSON Server.
 
-Em um terminal na raiz do projeto, execute:
+### 4. Iniciar o JSON Server
+
+Abra um terminal no VS Code, na raiz do projeto, e execute:
 
 ```bash
 npm run db
 ```
 
-O JSON Server ficará disponível utilizando o arquivo `db.json`.
+O JSON Server utilizará o arquivo `db.json` como banco de dados local e disponibilizará a API no endereço:
 
-### 4. Servir o frontend localmente
+`http://localhost:3000`
 
-Em outro terminal (ou usando a extensão **Live Server** do VS Code), sirva a raiz do projeto. Exemplo com `npx serve` ou Python:
+**Mantenha esse terminal aberto enquanto estiver utilizando as funcionalidades de cadastro e listagem de leitores.**
 
-```bash
-npx serve .
-# ou
-python3 -m http.server 5500
-```
+### 5. Executar o site com Live Server
+
+Com o JSON Server funcionando, abra o projeto no Visual Studio Code.
+
+Localize o arquivo:
+
+`src/code/index.html`
+
+Clique com o botão direito no arquivo e selecione **Open with Live Server**.
+
+O site será aberto no navegador por meio de um servidor local. O Live Server e o JSON Server devem permanecer em execução em terminais separados.
+
+### 6. Páginas da aplicação
+
+Com o Live Server iniciado, acesse as páginas abaixo. Caso a porta utilizada seja diferente de `5500`, ajuste os endereços conforme a porta apresentada pelo Live Server.
+
+- **Catálogo / Explorar livros:** `http://localhost:5500/src/code/index.html`
+- **Meus Favoritos:** `http://localhost:5500/src/code/favoritos.html`
+- **Detalhes de um livro:** `http://localhost:5500/src/code/detalhes.html?key=%2Fworks%2FOL45804W`
+- **Cadastro e Listagem de Leitores:** `http://localhost:5500/src/code/registro.html`
+- **API de Leitores (JSON Server):** `http://localhost:3000/readers`
+
+### 7. Verificação de funcionamento
+
+Após iniciar os servidores, verifique:
+
+- [ ] O catálogo de livros carrega e permite realizar pesquisas.
+- [ ] A API pública Open Library responde às requisições.
+- [ ] A página de detalhes de um livro carrega as informações da obra.
+- [ ] É possível adicionar e remover livros dos favoritos.
+- [ ] Os favoritos permanecem salvos após atualizar a página.
+- [ ] O formulário de cadastro realiza as validações corretamente.
+- [ ] Um novo leitor é cadastrado e enviado ao JSON Server.
+- [ ] Os leitores cadastrados são exibidos dinamicamente na página.
+- [ ] A API JSON Server responde no endereço `http://localhost:3000/readers`.
+
+**Observação:** O JSON Server utiliza o arquivo `db.json` local. Os registros cadastrados durante a execução ficam salvos nesse arquivo, não em um banco de dados online.
+
 
 ### 5. URLs locais necessárias
 

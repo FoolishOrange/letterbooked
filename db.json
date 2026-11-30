@@ -1,4 +1,3 @@
-
 {
   "books": [],
   "favorites": [],
@@ -31,5 +30,23 @@
       "email": "teste@entrelinhas.com"
     }
   ],
-  "readers": []
+  "readers": [
+    {
+      "name": "Leonardo Karpinski",
+      "email": "leok@gmail.com",
+      "phone": "(42) 12345-6778",
+      "phoneDigits": "42123456778",
+      "readerType": "Leitor Casual",
+      "annualGoal": 12,
+      "readingGoal": "Lazer e entretenimento",
+      "favoriteGenres": [
+        "Clássico",
+        "Ficção Científica",
+        "Fantasia"
+      ],
+      "confirmedData": true,
+      "createdAt": "2026-11-30T06:30:43.869Z",
+      "id": 1
+    }
+  ]
 }

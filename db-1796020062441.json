@@ -1,0 +1,34 @@
+{
+  "books": [],
+  "favorites": [],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Clássico"
+    },
+    {
+      "id": 2,
+      "name": "Ficção Científica"
+    },
+    {
+      "id": 3,
+      "name": "Fantasia"
+    },
+    {
+      "id": 4,
+      "name": "Romance"
+    },
+    {
+      "id": 5,
+      "name": "Distopia"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Usuário Teste",
+      "email": "teste@entrelinhas.com"
+    }
+  ],
+  "readers": []
+}
