@@ -1,0 +1,67 @@
+
+name: Deploy LoReShelf to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare website files
+        run: |
+          mkdir -p _site/src/code
+          cp -R assets _site/
+          cp -L src/code/*.html _site/src/code/
+
+          cat > _site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>LoReShelf</title>
+            <meta http-equiv="refresh" content="0; url=src/code/index.html">
+          </head>
+          <body>
+            <p>
+              Redirecionando para o LoReShelf...
+              <a href="src/code/index.html">Clique aqui caso não seja redirecionado.</a>
+            </p>
+          </body>
+          </html>
+          EOF
+
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
