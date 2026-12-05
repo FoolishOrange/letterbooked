@@ -3,7 +3,6 @@
  * Script principal de interatividade nativa e sistema central de favoritos
  */
 
-const STORAGE_KEY_FAVS = "entrelinhas_favorite_books";
 
 document.addEventListener("DOMContentLoaded", () => {
   initFavoritesSystem();
